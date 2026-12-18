@@ -21,6 +21,10 @@ header{background:#0a1129f5;position:sticky;top:0;z-index:10;border-bottom:1px s
 .head{height:78px}.brand{gap:9px;white-space:nowrap;font:800 clamp(23px,2.08vw,31px)/1 var(--display);letter-spacing:-1px}.brand b{color:var(--gold);font-weight:inherit}
 nav{gap:clamp(17px,2.65vw,43px);font-size:16px;font-weight:800}
 nav a{position:relative;line-height:42px}
+.play{display:flex;gap:6px;align-items:center;color:var(--gold);white-space:nowrap}
+.play .icon{fill:currentColor;width:1em}
+@media(min-width:941px) and (max-width:1160px){.wrap.head{width:94%;gap:12px}.head .dice{padding-inline:12px;font-size:14px;white-space:nowrap}.head nav a{white-space:nowrap}}
+@media(min-width:941px) and (max-width:1320px){.head nav{gap:1.25vw;font-size:clamp(13px,1.38vw,16px)}}
 nav a:hover,nav [aria-current],.source:hover{color:var(--gold)}
 nav [aria-current]:after{content:"";position:absolute;bottom:0;left:12%;width:76%;height:3px;border-radius:5px;background:currentColor}
 .btn{display:inline-flex;justify-content:center;gap:10px;line-height:1.25;min-height:54px;padding:13px 25px;font-weight:900;border-radius:16px;border:1.5px solid transparent}

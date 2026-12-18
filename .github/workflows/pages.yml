@@ -17,8 +17,8 @@ jobs:
           persist-credentials: false
       - name: Validar arquivos e montar pacotes
         run: python3 scripts/pacotes.py
-      - name: Testar catálogo e regras
-        run: node --test scripts/testes.mjs
+      - name: Testar catálogo, partida e regras
+        run: npm test
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

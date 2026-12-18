@@ -1,0 +1,3 @@
+# Bundles gerados com esbuild. Os shaders GLSL de Three.js conservam a indentação original.
+site/jogar/cena.js linguist-generated=true -whitespace
+site/jogar/rede.js linguist-generated=true

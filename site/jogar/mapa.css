@@ -1,0 +1,31 @@
+.lunar-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lunar-map.ml-zoomed { cursor: grab }
+.lunar-map.ml-zoomed:active { cursor: grabbing }
+.lunar-map [data-house] { cursor: pointer; outline: none }
+.lunar-map image { pointer-events: none }
+.lunar-map [data-pawn] { pointer-events: none; display: none }
+.lunar-map text { font: 800 22px Baloo, "Baloo 2", system-ui, sans-serif }
+.lunar-map .ml-choice, .lunar-map .ml-arrow, .lunar-map .ml-complete,
+.lunar-map .ml-focus { visibility: hidden }
+.lunar-map .ml-done .ml-complete,
+.lunar-map .ml-active .ml-arrow,
+.lunar-map .ml-legal .ml-choice,
+.lunar-map [data-house]:focus-visible .ml-focus { visibility: visible }
+.lunar-map .ml-busy .ml-picture { opacity: .15 }
+.lunar-map .ml-active .ml-rim { stroke: #ffdc52; stroke-width: 8 }
+.lunar-map .ml-legal .ml-edge { stroke-width: 24; stroke: #311c52; cy: 0 }
+.lunar-map [data-house]:hover .ml-focus { visibility: visible }
+.lunar-map [data-house]:focus-visible .ml-focus { stroke-dasharray: 7 4 }
+@media (prefers-reduced-motion: no-preference) {
+  .lunar-map .ml-legal .ml-choice { animation: ml-sinal 1.05s ease-in-out infinite alternate }
+  .lunar-map .ml-active .ml-arrow { animation: ml-vez .85s ease-in-out infinite alternate }
+}
+@keyframes ml-sinal { to { stroke: #ffed69; stroke-width: 7 } }
+@keyframes ml-vez { to { transform: translateY(-6px) } }
