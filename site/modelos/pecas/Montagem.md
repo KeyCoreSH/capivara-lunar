@@ -2,6 +2,12 @@
 
 Reserve uma área de **73 × 73 cm** para o tabuleiro, mais espaço para cartas, fichas e foguetes. Há 29 desenhos em STL nesta pasta. Imprima as quantidades abaixo. Um único dado atende de duas a quatro pessoas.
 
+## Peões no Bambu Studio
+
+Abra `mesas/01-peoes.3mf` como projeto na A2L. A mesa inclui Heloísa, Gustavo, Luna e Ricardo. Ela usa bico de 0,4 mm, camada de 0,12 mm, PETG genérico, placa PEI texturizada e suportes em árvore automáticos com limite de 20°. Confira o material e a prévia antes de imprimir.
+
+Em outra máquina, carregue `universal/01-peoes.3mf`, escolha o seu perfil, habilite os suportes em árvore e desmarque “Somente na placa de construção”. A geometria dos peões é a mesma. Imprima apenas uma versão.
+
 ## Lista de impressão
 
 | Arquivo STL | Quantidade | Dimensões aproximadas em mm |

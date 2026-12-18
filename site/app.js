@@ -79,8 +79,10 @@ const mesas=[
 ]
 $('#catalogo').innerHTML=[
  secao('Manuais e impressos',impressos.map(([id,t,sub])=>arquivo(t,sub,botoes('imprimir/'+id+'.pdf','PDF'))).join('')),
- secao('Mesas de impressão • 3MF',arquivo('Todas as 13 mesas','Geometria para 256 × 256 mm, sem perfil de máquina',botoes(zip('mesas'),'ZIP'))+mesas.map(([id,nome],i)=>{
+ secao('Mesas de impressão • 3MF',arquivo('Todas as 13 mesas','Inclui a mesa 01 com suportes para A2L e uma cópia universal',botoes(zip('mesas'),'ZIP'))+mesas.map(([id,nome],i)=>{
     const n=String(i+1).padStart(2,'0')
+    if(id==='peoes') return arquivo('Mesa 01 · Peões com suportes','Bambu Studio · A2L · Bico de 0,4 mm · PETG',botoes('mesas/01-peoes.3mf','Projeto 3MF'))+
+      arquivo('Mesa 01 · Peões universais','Só geometria · Configure os suportes no seu fatiador',botoes('universal/01-peoes.3mf','3MF'))
     return arquivo('Mesa '+n+' · '+nome,'',botoes('mesas/'+n+'-'+id+'.3mf','3MF'))
  }).join('')),
  secao('Personagens • 12 miniaturas',arquivo('Coleção completa','12 arquivos STL e 12 GLB',botoes(zip('personagens'),'ZIP'))+personagens.map(kit).join('')),
@@ -109,7 +111,9 @@ async function exibir(id){
   $('#stage').style.setProperty('--deep',cor||'#33508b')
   $('#tip').textContent='Abrindo modelo 3D…'
   $('#info').innerHTML=`<p class="kicker">${tipo}</p><h2 id="model-title">${nome}</h2><h4>${papel}</h4><p>${texto}</p><div class="actions">${linksModelo(id,true)}</div>`
-  if(id==='luna') $('#info .actions').insertAdjacentHTML('beforebegin','<p class="note">No Bambu Studio, desmarque “Somente na mesa de impressão” para os suportes de Luna.</p>')
+  if(conjunto===personagens && i<4){
+    $('#info .actions').insertAdjacentHTML('afterend','<p class="note">Os quatro peões com suportes em árvore · A2L, PETG e bico de 0,4 mm</p>'+botoes('mesas/01-peoes.3mf','Projeto 3MF da A2L','btn glass projeto'))
+  }
   for(const [s,d] of [['.next',1],['.prev',-1]]) $(s).onclick=()=>exibir(conjunto[(i+d+conjunto.length)%conjunto.length][0])
   if(!modal.open)modal.showModal()
   modal.scrollTop=0

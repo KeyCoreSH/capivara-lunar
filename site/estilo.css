@@ -96,7 +96,7 @@ details[open] summary,summary:hover{color:var(--gold)}
 .tools{gap:16px}
 .tools a,.tools button{gap:6px;color:#ffdb89;font-weight:800;font-size:.9em}
 .file small{display:block;color:var(--muted)}
-.note{margin-top:30px;font-size:.9em}
+.note{margin-top:30px;font-size:.9em}.projeto{margin-top:12px}.note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 footer{background:#0e002a;padding:36px 0}
 footer .wrap{flex-wrap:wrap;font-size:15px}
 body:has(dialog[open]){overflow:hidden}
