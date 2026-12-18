@@ -1,1 +1,16 @@
-{"name":"capivara-lunar","version":"1.0.1","private":true,"type":"module","scripts":{"build":"esbuild scripts/visualizador.js --bundle --minify --format=esm --outfile=site/lib/visualizador.js","test":"node --test scripts/testes.mjs"},"dependencies":{"esbuild":"0.28.2","three":"0.187.0"}}
+{
+  "name": "capivara-lunar",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild scripts/visualizador.js --bundle --minify --format=esm --outfile=site/lib/visualizador.js && npm run build:jogar",
+    "test": "node --test scripts/testes.mjs scripts/jogar/*.test.mjs",
+    "build:jogar": "esbuild scripts/jogar/cena.js scripts/jogar/rede.js --bundle --minify --format=esm --outdir=site/jogar"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "peerjs": "1.5.5",
+    "three": "0.187.0"
+  }
+}

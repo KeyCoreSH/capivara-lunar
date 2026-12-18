@@ -2,6 +2,7 @@ import {personagens, setores, pecas, grupo, regras, interpretar} from './jogo.js
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const paths = {
+  play:'M6 4L20 12L6 20Z',
   menu:'M3 6h18M3 12h18M3 18h18', x:'M5 5l14 14M19 5L5 19',
   dice:'M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4M7.5 7.5h.2m8.8 0h.2M12 12h.2M7.5 16.5h.2m8.8 0h.2',
   users:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M9 3a4 4 0 1 0 .01 8A4 4 0 0 0 9 3M16 4a3.5 3.5 0 0 1 0 7M18 14q4 1 4 6',
@@ -28,7 +29,7 @@ function menu(open){
 $('#hamb').onclick=()=>menu(!$('nav').classList.contains('open'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('#hamb')) && $('nav').classList.contains('open'))menu(false)})
-const links = all('nav a')
+const links = all('nav a[href^="#"]')
 function local(){
   const atual=links.filter(el=>$(el.hash).getBoundingClientRect().top<innerHeight*.37).at(-1)
   links.forEach(el=>el===atual?el.setAttribute('aria-current','location'):el.removeAttribute('aria-current'))
