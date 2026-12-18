@@ -140,7 +140,7 @@ y=titulo(y-18,'STL, GLB ou 3MF?')
 y=blocos(y,[
     '<b>STL</b> traz a geometria de uma peça em milímetros. Replique o arquivo no fatiador conforme a tabela. A pasta personagens tem 12 figuras e a pasta pecas tem 29 desenhos.',
     '<b>GLB</b> mostra a referência em cores e os conjuntos montados. Para levar essas cores ao objeto físico, use a pintura do fatiador ou pinte a peça depois da impressão.',
-    '<b>3MF</b> reúne as peças em 13 mesas de 256 × 256 mm. Os arquivos incluem a geometria e as posições. Selecione a impressora e o material, verifique as margens e gere seu próprio fatiamento. Para uma área menor, distribua os STL sem mudar a escala.'
+    '<b>3MF</b> reúne 13 mesas. Na A2L, abra mesas/01-peoes.3mf como projeto no Bambu Studio para carregar os suportes em árvore. Use bico de 0,4 mm, PETG e placa PEI texturizada. Para outras máquinas, use universal/01-peoes.3mf e configure o fatiador. Imprima uma só versão da mesa 01.'
 ],11.2)
 for i,id in enumerate(('dado','energia','celula','foguete')):
     tam=min(y-66,96)
@@ -166,6 +166,6 @@ ilustra('foguete',W-X-118,y-210,118,211)
 y=blocos(y,extrair('Monte o foguete'),11,WIDTH-126,gap=9)
 y=titulo(y-10,'Verificação do protótipo')
 blocos(y,[*extrair('Verificação do protótipo'),
-      '<b>Miniaturas.</b> Os 12 personagens também foram fatiados individualmente com bico de 0,4 mm, PLA Basic e camadas de 0,12 mm. Use suportes em árvore automáticos. <b>Para Luna, desmarque “Somente na mesa de impressão”.</b> No teste, essa restrição deixou duas áreas sem apoio. Confira os suportes antes de imprimir a mesa de peões.'],10.8)
+      '<b>Miniaturas.</b> Os 12 personagens também foram fatiados individualmente com bico de 0,4 mm, PLA Basic e camadas de 0,12 mm. Use suportes em árvore automáticos. <b>Para Luna, deixe “Somente na placa de construção” desmarcado.</b> No teste, essa restrição deixou duas áreas sem apoio. Confira os suportes antes de imprimir a mesa de peões.'],10.8)
 c.showPage()
 c.save()

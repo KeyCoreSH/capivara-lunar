@@ -30,6 +30,32 @@ for arquivo in cores:
     scene=json.loads(data[20:20+n])
     assert scene['meshes'] and scene['scenes'] and (site/'arte'/(arquivo.stem+'.webp')).is_file()
     assert not any('uri' in b for b in scene['buffers'])
+# A variante universal e o projeto A2L representam os mesmos quatro peões.
+# Contar as peças uma vez e impedir a publicação de uma mesa sem os suportes.
+universal = site/'universal/01-peoes.3mf'
+nativa = site/'mesas/01-peoes.3mf'
+with ZipFile(nativa) as projeto:
+    perfil = json.loads(projeto.read('Metadata/project_settings.config'))
+    for chave, valor in {
+        'printer_settings_id': 'Bambu Lab A2L 0.4 nozzle',
+        'curr_bed_type': 'Textured PEI Plate',
+        'layer_height': '0.12',
+        'enable_support': '1',
+        'support_type': 'tree(auto)',
+        'support_on_build_plate_only': '0',
+        'support_critical_regions_only': '0',
+        'support_threshold_angle': '20',
+    }.items():
+        assert str(perfil[chave]) == valor, chave
+    assert perfil['filament_settings_id'][0].startswith('Generic PETG')
+    assert not any(p.lower().endswith('.gcode') for p in projeto.namelist())
+    assert len(ElementTree.fromstring(projeto.read('3D/3dmodel.model')).findall('.//{*}build/{*}item')) == 4
+    config = ElementTree.fromstring(projeto.read('Metadata/model_settings.config'))
+    nomes = {no.attrib['value'] for no in config.findall('./object/metadata[@key="name"]')}
+    assert nomes == {'heloisa','gustavo','luna','ricardo'}, nomes
+with ZipFile(universal) as z:
+    assert z.testzip() is None and 'Metadata/project_settings.config' not in z.namelist()
+    assert len(ElementTree.fromstring(z.read('3D/3dmodel.model')).findall('.//{*}build/{*}item')) == 4
 quantidade=0
 for mesa in mesas:
     with ZipFile(mesa) as z:
@@ -59,11 +85,11 @@ guia=[pecas/'Montagem.md',pdfs/'montagem.pdf']
 base=[a for a in itens if a.stem not in {'energia','celula','dado'} and not a.stem.startswith('foguete-')]
 foguete=[a for a in itens if a.stem.startswith('foguete-') or a.stem=='celula']
 assert len(base)==22 and len(foguete)==5
-arquivos=impressos+personagens+itens+cores+mesas+[pecas/'Montagem.md']
+arquivos=impressos+personagens+itens+cores+mesas+[universal,pecas/'Montagem.md']
 pacotes=[
     pacote('jogo-a4',papel),
-    pacote('mesas',mesas+guia),
-    pacote('personagens',personagens+list(colecao.glob('*.glb'))+[pdfs/'montagem.pdf']),
+    pacote('mesas',mesas+[universal]+guia),
+    pacote('personagens',personagens+list(colecao.glob('*.glb'))+[nativa,universal,pdfs/'montagem.pdf']),
     pacote('tabuleiro',base+guia+[pecas/'tabuleiro.glb']),
     pacote('foguete',foguete+guia+[pecas/'foguete.glb']),
     pacote('capivara-lunar',arquivos)

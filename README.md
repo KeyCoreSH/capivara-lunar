@@ -23,12 +23,15 @@ São 9 folhas sem o manual ou 13 com versos. As regras complementares da ediçã
 | --- | --- |
 | 4 peões, 3 aliados e 5 NPCs | [STL e GLB dos personagens](site/modelos/personagens) |
 | Tabuleiro de 21 partes, 4 marcos, foguete, célula, dado e energia | [Modelos de peças](site/modelos/pecas) |
-| 13 mesas de 256 × 256 mm, sem perfil de impressora | [3MF](site/mesas) |
+| Mesa 01 com suportes para Bambu Lab A2L | [Abrir como projeto 3MF](site/mesas/01-peoes.3mf) |
+| Geometria para outros perfis, em 256 × 256 mm | [Mesa 01 universal](site/universal/01-peoes.3mf) e [mesas 02 a 13](site/mesas) |
 | Quantidades, ajustes e encaixes | [Guia ilustrado](site/imprimir/montagem.pdf) e [instruções em texto](site/modelos/pecas/Montagem.md) |
 
 Reserve cerca de 73 × 73 cm para o tabuleiro. Os 41 desenhos em STL resultam em 77 peças para quatro pessoas, mais 8 figuras opcionais. As 13 mesas contêm as 85 unidades. Cada STL está em milímetros e os GLB em cores mostram o acabamento de referência. As miniaturas têm base de 30 mm e alturas de 46,2 a 59,1 mm.
 
-**Para Luna, desmarque “Somente na mesa de impressão” ao gerar os suportes em árvore no Bambu Studio.** Confira as estruturas de apoio antes de imprimir. No teste individual com bico de 0,4 mm e camada de 0,12 mm, restringir o suporte à mesa deixou duas regiões sem apoio.
+**No Bambu Studio, abra a mesa 01 como projeto** para carregar o perfil A2L, bico de 0,4 mm, camada de 0,12 mm, PETG genérico e placa PEI texturizada. Os suportes em árvore automáticos podem se apoiar também nas peças. Confira o material e fatie antes de imprimir. A mesa não inclui trajetórias de impressão.
+
+Para outra máquina, escolha a mesa 01 da pasta `universal`, ative os suportes em árvore e desmarque “Somente na placa de construção”. Restringir os apoios à mesa deixou duas áreas de Luna sem suporte no teste. Imprima apenas uma das duas versões da mesa 01.
 
 Os arquivos passaram por checagens de malha e fatiamento individual. São protótipos sem validação física dos encaixes, da resistência ou do equilíbrio do dado. Comece por uma Estrela, uma trilha A, a base e o propulsor. A célula entra pela parte inferior do foguete e fica apoiada na mesa.
 
@@ -56,10 +59,13 @@ python scripts/personagens.py
 python scripts/componentes.py
 python scripts/mesas.py
 python scripts/mesas.py --check
+python scripts/bambu.py
 blender --background --python scripts/previas.py
 python scripts/manuais.py
 python scripts/pacotes.py
 ```
+
+O gerador `scripts/bambu.py` usa o Bambu Studio instalado para transformar a mesa 01 universal no projeto da A2L. A versão publicada já está pronta para abrir.
 
 O gerador opcional `scripts/impressos.py` recria os quatro PDFs de recorte usando o pacote de artes original fornecido à produção. Defina `CAPIVARA_PACOTE` com o caminho local do pacote e execute-o antes de gerar os ZIP. As pranchas-fonte e a bíblia de produção ficam fora do repositório.
 

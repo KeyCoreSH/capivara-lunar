@@ -179,7 +179,11 @@ def main(check_only=False):
     total = 0
     for title, parts in plates.items():
         meshes = {n: trimesh.load_mesh(sources[n]) for n in dict.fromkeys(p.name for p in parts)}
-        path = DEST / f'{title}.3mf'
+        # Reserve o endereço original da mesa 01 para o projeto nativo da A2L.
+        folder = SITE / 'universal' if title == '01-peoes' else DEST
+        if not check_only:
+            folder.mkdir(exist_ok=True)
+        path = folder / f'{title}.3mf'
         data = path.read_bytes() if check_only else package(title, parts, meshes)
         edge, gap, dims = verify(data, parts, meshes)
         if not check_only:
