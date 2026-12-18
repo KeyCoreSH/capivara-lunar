@@ -1,0 +1,1 @@
+{"name":"capivara-lunar","version":"1.0.0","private":true,"type":"module","scripts":{"build":"esbuild scripts/visualizador.js --bundle --minify --format=esm --outfile=site/lib/visualizador.js","test":"node --test scripts/testes.mjs"},"dependencies":{"esbuild":"0.28.2","three":"0.187.0"}}

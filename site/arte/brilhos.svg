@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" fill="#fff3b6">
+<defs><path id="star" d="M0 -11Q1 -1 8 0Q1 1 0 11Q-1 1 -8 0Q-1 -1 0 -11"/></defs>
+<use href="#star" x="42" y="76"/><use href="#star" x="250" y="181"/><use href="#star" transform="translate(212 42) scale(.45)"/><use href="#star" transform="translate(31 243) scale(.62)"/>
+<g fill="white"><circle cx="78" cy="34" r="1.5"/><circle cx="32" cy="166" r="2"/><circle cx="276" cy="103" r="1.5"/><circle cx="215" cy="207" r="2"/><circle cx="109" cy="82" r="1"/><circle cx="252" cy="278" r="1.4"/><circle cx="232" cy="75" r="1.9"/><circle cx="49" cy="101" r="1.6"/><circle cx="77" cy="186" r="1"/><circle cx="262" cy="251" r="2"/></g>
+<ellipse cx="150" cy="190" rx="178" ry="44" transform="rotate(-23,150,190)" stroke="#fff" fill="none" opacity=".18" stroke-width="1"/></svg>

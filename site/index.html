@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a122c">
+<title>Capivara Lunar • Missão Artemis-Capivara</title>
+<meta name="description" content="Um jogo de tabuleiro para 2 a 4 pessoas. Conheça a tripulação, veja as peças em 3D e baixe o tabuleiro, o baralho e o manual para imprimir em casa.">
+<meta property="og:image" content="https://keycoresh.github.io/capivara-lunar/arte/capa.webp">
+<link rel="icon" href="arte/emblema.svg">
+<link rel="preload" href="fontes/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="arte/capa.webp" as="image">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="app.js"></script>
+</head>
+<body id="inicio">
+<a href="#conteudo" class="skip">Ir ao conteúdo</a>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#inicio"><img src="arte/emblema.svg" width="55" height="55" alt=""><span>Capivara <b>Lunar</b></span></a>
+    <nav id="menu" aria-label="Navegação principal">
+      <a href="#inicio" aria-current="location">Início</a><a href="#personagens">Personagens</a><a href="#tabuleiro">Tabuleiro</a><a href="#regras">Como jogar</a><a href="#downloads">Downloads</a>
+    </nav>
+    <button class="btn dice" data-dice><i data-i="dice"></i>Dado lunar</button>
+    <button id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i data-i="menu"></i></button>
+  </div>
+</header>
+<main id="conteudo">
+<section class="hero" aria-label="O jogo">
+  <div class="wrap">
+    <div class="pitch">
+      <h1 aria-label="Capivara Lunar">
+        <svg class="titulo" viewBox="0 0 550 238" aria-hidden="true">
+          <defs>
+            <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffef1"/><stop offset=".95" stop-color="#ffebc2"/></linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff08e"/><stop offset=".62" stop-color="#ffcb4b"/><stop offset="1" stop-color="#ffad33"/></linearGradient>
+            <path id="spark" d="M0-16Q2-2 12 0Q2 2 0 16Q-2 2-12 0Q-2-2 0-16Z" fill="#ffdb66"/>
+            <g id="letters" stroke-linejoin="round" text-anchor="middle" font-weight="800">
+              <text x="274" y="99" textLength="503" lengthAdjust="spacingAndGlyphs" font-size="131" fill="url(#ivory)">Capivara</text>
+              <text x="273" y="213" textLength="360" lengthAdjust="spacingAndGlyphs" font-size="149" fill="url(#gold)">Lunar</text>
+            </g>
+          </defs>
+          <g transform="rotate(-4 275 118)">
+            <use href="#letters" stroke="#091536" stroke-width="19" y="7"/>
+            <use href="#letters" stroke="#ab5524" stroke-width="3.5" y="6"/>
+            <use href="#letters" stroke="#f8ad47" stroke-width="2" y="3"/>
+            <use href="#letters"/>
+            <use href="#spark" transform="translate(61 157) scale(1.2)"/><use href="#spark" transform="translate(33 131) scale(.5)"/>
+            <use href="#spark" transform="translate(479 152) scale(1.35)"/><use href="#spark" transform="translate(502 133) scale(.54)"/>
+            <use href="#spark" transform="translate(479 31) scale(.62)"/>
+          </g>
+        </svg>
+      </h1>
+      <p class="subtitle">Missão Artemis-Capivara</p>
+      <p class="intro">Explore a Lua com Heloísa e sua turma, complete quatro missões e monte seu foguete!</p>
+      <div class="stats"><span><i data-i="users"></i>2 a 4 jogadores</span><span><i data-i="clock"></i>30 a 45 min</span></div>
+      <div class="actions"><a class="btn primary" href="#downloads"><i data-i="download"></i>Baixar o jogo</a><a class="btn glass" href="#regras"><i data-i="book"></i>Como jogar</a></div>
+    </div>
+  </div>
+</section>
+<section id="personagens" class="wrap crew">
+  <div class="heading">
+    <div><p class="kicker"><i data-i="stars"></i>Conheça a tripulação</p><h2>Personagens em 3D</h2></div>
+    <div class="tabs" role="group" aria-label="Grupo de personagens">
+      <button data-grupo="0" aria-pressed="true">Jogáveis</button><button data-grupo="1" aria-pressed="false">Aliados</button><button data-grupo="2" aria-pressed="false">NPCs</button>
+    </div>
+  </div>
+  <div id="elenco" aria-live="polite"></div>
+</section>
+<section id="tabuleiro">
+  <div class="wrap world">
+    <div>
+      <p class="kicker"><i data-i="orbit"></i>Mapa da missão</p>
+      <h2>Uma Lua, quatro setores</h2>
+      <p>Saia da Base Central e escolha sua rota. Cada missão concluída rende uma peça do Artemis-Capivara.</p>
+      <div id="setores"></div>
+      <button class="btn primary" data-modelo="tabuleiro"><i data-i="cube"></i>Ver tabuleiro em 3D</button>
+    </div>
+    <button class="map" data-modelo="tabuleiro" aria-label="Explorar o modelo 3D do tabuleiro">
+      <img loading="lazy" src="arte/tabuleiro.webp" width="840" height="840" alt="Tabuleiro modular montado com quatro missões ligadas à Base Central">
+      <span><i data-i="expand"></i></span>
+    </button>
+  </div>
+  <div class="wrap" id="objetos"></div>
+</section>
+<section id="regras" class="wrap rules">
+  <div class="heading"><div><p class="kicker"><i data-i="book"></i>Manual da missão</p><h2>Como jogar</h2></div>
+    <a class="btn glass" href="imprimir/regras.pdf" download><i data-i="download"></i>Manual em PDF</a>
+  </div>
+  <div id="manual"></div>
+</section>
+<section id="downloads">
+  <div class="wrap">
+    <p class="kicker"><i data-i="download"></i>Arquivos para imprimir</p>
+    <h2>Baixe o jogo</h2>
+    <div class="bundles">
+      <div><i data-i="printer"></i><h3>Jogar em papel</h3><p>Separe 9 folhas A4 e um dado comum. Imprima em tamanho real, recorte as peças e monte o tabuleiro.</p><a class="btn glass" href="arquivos/jogo-a4.zip" download><i data-i="download"></i>Kit A4 <small></small></a></div>
+      <div><i data-i="cube"></i><h3>Kit completo</h3><p>Inclui o kit A4, 12 miniaturas, peças em STL, modelos em cores, 13 mesas 3MF e guia de montagem.</p><a class="btn primary" href="arquivos/capivara-lunar.zip" download><i data-i="download"></i>Baixar tudo <small></small></a></div>
+    </div>
+    <h3>Arquivos individuais</h3>
+    <div id="catalogo"></div>
+    <p class="note"><strong>Para imprimir Luna no Bambu Studio,</strong> use suporte em árvore automático e desmarque “Somente na mesa de impressão”. Verifique os apoios sob os braços e a cabeça.</p>
+    <p class="note">Os modelos 3D são protótipos. Confira o fatiamento e teste os encaixes antes de imprimir a coleção inteira.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="https://keycore.com.br/"><img src="arte/keycore.png" width="170" alt="KeyCore Tech Hub"></a>
+  <span>Capivara Lunar • Edição de mesa 1.0</span><a class="source" href="https://github.com/KeyCoreSH/capivara-lunar">Projeto no GitHub <i data-i="ext"></i></a></div></footer>
+<dialog id="modelo" aria-labelledby="model-title">
+  <button class="close" aria-label="Fechar"><i data-i="x"></i></button>
+  <div class="showcase">
+    <div id="stage"><img alt=""><div id="webgl"></div>
+      <button class="prev" aria-label="Modelo anterior"><i data-i="left"></i></button>
+      <button class="next" aria-label="Próximo modelo"><i data-i="right"></i></button>
+      <div id="tip" role="status"></div>
+    </div>
+    <div id="info"></div>
+  </div>
+</dialog>
+<dialog id="rolagem" aria-labelledby="die-title">
+  <button class="close" aria-label="Fechar"><i data-i="x"></i></button>
+  <h2 id="die-title">Dado lunar</h2>
+  <div class="tabs"><button data-final="0" aria-pressed="true">Movimento</button><button data-final="1" aria-pressed="false">Missão final</button></div>
+  <div id="face" aria-hidden="true"></div><p id="result" role="status"></p>
+  <button id="rolar" class="btn primary"><i data-i="dice"></i>Rolar dado</button>
+</dialog>
+<noscript>Ative JavaScript para ver os modelos. <a href="imprimir/regras.pdf">Ler as regras em PDF</a></noscript>
+</body></html>
