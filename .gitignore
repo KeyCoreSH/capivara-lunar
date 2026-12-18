@@ -1,0 +1,10 @@
+.DS_Store
+.env*
+.venv/
+.work/
+.playwright-cli/
+output/
+node_modules/
+__pycache__/
+*.pyc
+graphify-out/
